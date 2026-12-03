@@ -31,15 +31,19 @@ theorem gram_psd {ι κ : Type*} [Fintype ι] [Fintype κ]
   have h :
       ∑ i : ι, ∑ j : ι, v i * (∑ k : κ, R k i * R k j) * v j =
       ∑ k : κ, (∑ i : ι, R k i * v i) ^ 2 := by
-    simp_rw [sq, Finset.sum_mul, Finset.mul_sum]
-    rw [Finset.sum_comm]
-    refine Finset.sum_congr rfl fun k _ => ?_
-    -- Wait: align indices cleanly
-    simp_rw [Finset.mul_sum, Finset.sum_mul]
-    rw [Finset.sum_comm]
-    refine Finset.sum_congr rfl fun i _ => ?_
-    refine Finset.sum_congr rfl fun j _ => ?_
-    ring
+    calc
+      ∑ i : ι, ∑ j : ι, v i * (∑ k : κ, R k i * R k j) * v j
+          = ∑ i : ι, ∑ j : ι, ∑ k : κ, (R k i * v i) * (R k j * v j) := by
+            refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
+            rw [Finset.mul_sum, Finset.sum_mul]
+            exact Finset.sum_congr rfl fun k _ => by ring
+      _ = ∑ i : ι, ∑ k : κ, ∑ j : ι, (R k i * v i) * (R k j * v j) :=
+            Finset.sum_congr rfl fun _ _ => Finset.sum_comm
+      _ = ∑ k : κ, ∑ i : ι, ∑ j : ι, (R k i * v i) * (R k j * v j) := Finset.sum_comm
+      _ = ∑ k : κ, (∑ i : ι, R k i * v i) ^ 2 := by
+            refine Finset.sum_congr rfl fun k _ => ?_
+            rw [sq, Finset.sum_mul]
+            exact Finset.sum_congr rfl fun i _ => (Finset.mul_sum ..).symm
   rw [h]
   exact Finset.sum_nonneg fun k _ => sq_nonneg _
 
@@ -80,10 +84,15 @@ theorem offdiag_one_step_lower {ι κ : Type*} [Fintype ι] [Fintype κ]
     have hsum :
         ∑ a : Fin d, ∑ b : Fin d, ∑ k : κ, R k (f a) * R k (f b) =
         ∑ k : κ, (∑ a : Fin d, R k (f a)) ^ 2 := by
-      simp_rw [sq, Finset.sum_mul, Finset.mul_sum]
-      rw [Finset.sum_comm]
-      refine Finset.sum_congr rfl fun k _ => ?_
-      rw [Finset.sum_comm]
+      calc
+        ∑ a : Fin d, ∑ b : Fin d, ∑ k : κ, R k (f a) * R k (f b)
+            = ∑ a : Fin d, ∑ k : κ, ∑ b : Fin d, R k (f a) * R k (f b) :=
+              Finset.sum_congr rfl fun _ _ => Finset.sum_comm
+        _ = ∑ k : κ, ∑ a : Fin d, ∑ b : Fin d, R k (f a) * R k (f b) := Finset.sum_comm
+        _ = ∑ k : κ, (∑ a : Fin d, R k (f a)) ^ 2 := by
+              refine Finset.sum_congr rfl fun k _ => ?_
+              rw [sq, Finset.sum_mul]
+              exact Finset.sum_congr rfl fun a _ => (Finset.mul_sum ..).symm
     rw [hsum]
     exact Finset.sum_nonneg fun k _ => sq_nonneg _
   have hsplit :
@@ -220,7 +229,7 @@ theorem exists_q4_transversal_at_most_one_fifth {n : ℕ} (hn : 4 ≤ n) :
       · congr 1
         ext x
         simp only [Finset.mem_biUnion, Finset.mem_univ, true_and, S, Finset.mem_filter]
-        exact ⟨⟨⟨hammingWeight x % 5, Nat.mod_lt _ (by decide)⟩, rfl⟩, trivial⟩
+        exact ⟨fun _ => trivial, fun _ => ⟨⟨hammingWeight x % 5, Nat.mod_lt _ (by decide)⟩, rfl⟩⟩
       · intro r₁ _ r₂ _ hne
         change Disjoint (S r₁) (S r₂)
         rw [Finset.disjoint_left]

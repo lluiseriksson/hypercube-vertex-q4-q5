@@ -44,10 +44,11 @@ theorem pigeonhole_q5_opposite_facets (inEnum : Fin 5 × Bool → Bool)
     have hcard :
         (Finset.univ.filter fun p : Fin 5 × Bool => inEnum p = true).card =
         ∑ d : Fin 5, f d := by
-      rw [Finset.card_filter]
-      rw [Fintype.sum_prod_type]
+      rw [Finset.card_filter, Fintype.sum_prod_type]
       refine Finset.sum_congr rfl fun d _ => ?_
-      simp [f, add_comm]
+      rw [Fintype.sum_bool]
+      dsimp [f]
+      exact Nat.add_comm _ _
     rw [hcard]
     calc
       ∑ d : Fin 5, f d ≤ ∑ _d : Fin 5, 1 := by
