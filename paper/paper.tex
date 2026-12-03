@@ -238,7 +238,13 @@ For each $Q_3$-orbit representative $\tau_t$ ($t \in \{0,\dots,21\}$), the activ
 \[
 W_t \;:=\; \bigl\{\, w \in \{0,\dots,255\} \;:\; (\tau_t \mid (w \ll 8)) \neq 65{,}535 \;\text{ and }\; \mathrm{cid}(\tau_t \mid (w \ll 8)) \in S_{\mathrm{flag}} \,\bigr\}.
 \]
-Exactly $12$ types $t \in \{7, 10, 11, 12, 14, 15, 16, 17, 18, 19, 20, 21\}$ (canonical $8$-bit masks $23, 27, 30, 31, 61, 63, 105, 107, 111, 126, 127, 255$) satisfy $|W_t| \ge 2$, with block dimensions $8, 3, 2, 12, 10, 39, 10, 19, 42, 44, 104, 162$. Each carries an integer Gram factor $R^{(3)}_t \in \ZZ^{r_t \times |W_t|}$ defining $Q^{(3)}_t = \frac{1}{D} (R^{(3)}_t)^\top R^{(3)}_t \succeq 0$.
+Exactly $12$ types satisfy $|W_t| \ge 2$, namely
+\begin{align*}
+t &\;\in\; \{7, 10, 11, 12, 14, 15, 16, 17, 18, 19, 20, 21\}, \\
+\tau_t &\;\in\; \{23, 27, 30, 31, 61, 63, 105, 107, 111, 126, 127, 255\}, \\
+|W_t| &\;\in\; \{8, 3, 2, 12, 10, 39, 10, 19, 42, 44, 104, 162\}
+\end{align*}
+(listed in matching order), each carrying an integer Gram factor $R^{(3)}_t \in \ZZ^{r_t \times |W_t|}$ defining $Q^{(3)}_t = \frac{1}{D} (R^{(3)}_t)^\top R^{(3)}_t \succeq 0$.
 In $Q_5$, there are $40$ triples $(C, A, B)$ consisting of a $Q_3$-subcube $C$ (determined by $3$ free coordinates and $2$ fixed bits on the remaining coordinates $c_A < c_B$) and its two parallel $Q_3$-wings $A = C \oplus e_{c_A}$ and $B = C \oplus e_{c_B}$ forming the two intersecting $Q_4$-facets $C \cup A$ and $C \cup B$. Mapping $m_C$ to $\tau_t$ via any $\phi \in \Aut(Q_3)$ transports $m_A, m_B$ to wings $w_A = \phi(m_A), w_B = \phi(m_B)$. Averaging $Q^{(3)}_t$ over $\Stab(\tau_t)$,
 \[
 \overline{Q}^{(3)}_t[w_A, w_B] \;:=\; \frac{1}{|\Stab(\tau_t)|} \sum_{\sigma \in \Stab(\tau_t)} Q^{(3)}_t[\sigma(w_A), \sigma(w_B)],
@@ -286,7 +292,7 @@ where $\varepsilon(n) := \frac{4n-6}{(n-2)(n-3)} K_{02} + \frac{K_{12}}{n-2} + \
 
 \medskip\noindent
 \textbf{Part (A): Finite-$n$ Flag-Algebra Positivity.}
-By linearity of expectation, $\EE_H\bigl[\frac{1}{10}\sum_F \frac{\mathrm{popcount}(F)}{16}\bigr] = |A|/2^n$. Every Gram block $Q = \frac{1}{D} R^\top R \succeq 0$ satisfies $Q[i, j] \le \max_r Q[r, r]$ for all $i, j$ (since $2 Q[i,j] \le Q[i,i] + Q[j,j]$, proved in Lean~4 as \texttt{\seqsplit{gram\_entry\_le\_diag\_max}}).
+By linearity of expectation, the average of $\frac{1}{10}\sum_F \frac{\mathrm{popcount}(F)}{16}$ over $H$ equals $|A|/2^n$. Every Gram block $Q = \frac{1}{D} R^\top R \succeq 0$ satisfies $Q[i, j] \le \max_r Q[r, r]$ for all $i, j$ (since $2 Q[i,j] \le Q[i,i] + Q[j,j]$, proved in Lean~4 as \texttt{\seqsplit{gram\_entry\_le\_diag\_max}}).
 
 \begin{itemize}[leftmargin=1.5em,itemsep=2pt]
 \item \emph{Block family $(0, 2)$ ($2$ mutually exclusive vertex colors $t \in T_0 = \{0, 1\}$):}
