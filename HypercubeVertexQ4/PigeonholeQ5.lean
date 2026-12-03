@@ -1,8 +1,10 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Data.Rat.Lemmas
 import Mathlib.Data.Finset.Card
 import Mathlib.Data.Fintype.BigOperators
+import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
@@ -45,7 +47,7 @@ theorem pigeonhole_q5_opposite_facets (inEnum : Fin 5 × Bool → Bool)
       rw [Finset.card_filter]
       rw [Fintype.sum_prod_type]
       refine Finset.sum_congr rfl fun d _ => ?_
-      simp [f, Fintype.sum_bool, add_comm]
+      simp [f, add_comm]
     rw [hcard]
     calc
       ∑ d : Fin 5, f d ≤ ∑ _d : Fin 5, 1 := by
@@ -57,14 +59,15 @@ theorem pigeonhole_q5_opposite_facets (inEnum : Fin 5 × Bool → Bool)
   have hcomp :
       (Finset.univ.filter fun p : Fin 5 × Bool => inEnum p = true).card +
       (Finset.univ.filter fun p : Fin 5 × Bool => inEnum p = false).card = 10 := by
-    have hpart := Finset.filter_card_add_filter_neg_card_eq_card
+    have hpart := Finset.card_filter_add_card_filter_not
       (s := (Finset.univ : Finset (Fin 5 × Bool)))
       (p := fun p => inEnum p = true)
     have hneg :
         (Finset.univ.filter fun p : Fin 5 × Bool => ¬(inEnum p = true)) =
         (Finset.univ.filter fun p : Fin 5 × Bool => inEnum p = false) := by
       ext p
-      simp [Bool.eq_false_iff]
+      simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+      cases inEnum p <;> simp
     rw [hneg] at hpart
     simpa using hpart
   exact ⟨hle5, by omega⟩
@@ -107,7 +110,9 @@ theorem pairwise_envelope_reduction {m : ℕ} (u : Fin m → ℚ) :
           ∑ j : Fin m, ∑ i : Fin m, (if i = j then (0 : ℚ) else u j) =
           ∑ j : Fin m, ∑ i : Fin m, (if j = i then (0 : ℚ) else u j) := by
         refine Finset.sum_congr rfl fun j _ => Finset.sum_congr rfl fun i _ => ?_
-        by_cases h : i = j <;> simp [h, eq_comm]
+        by_cases h : i = j
+        · subst h; simp
+        · simp [h, Ne.symm h]
       rw [hsym]
       exact h1
     have hsplit :

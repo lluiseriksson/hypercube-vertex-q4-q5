@@ -1,4 +1,5 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Data.Rat.Lemmas
 import Mathlib.Data.Finset.Card
@@ -221,6 +222,7 @@ theorem exists_q4_transversal_at_most_one_fifth {n : ℕ} (hn : 4 ≤ n) :
         simp only [Finset.mem_biUnion, Finset.mem_univ, true_and, S, Finset.mem_filter]
         exact ⟨⟨⟨hammingWeight x % 5, Nat.mod_lt _ (by decide)⟩, rfl⟩, trivial⟩
       · intro r₁ _ r₂ _ hne
+        change Disjoint (S r₁) (S r₂)
         rw [Finset.disjoint_left]
         intro x hx1 hx2
         simp only [S, Finset.mem_filter, Finset.mem_univ, true_and] at hx1 hx2
@@ -228,7 +230,7 @@ theorem exists_q4_transversal_at_most_one_fifth {n : ℕ} (hn : 4 ≤ n) :
     rw [hpart, Finset.card_univ, Fintype.card_fun, Fintype.card_bool, Fintype.card_fin]
   -- By contradiction, if every `r` had `5 * (S r).card > 2^n`, the sum would exceed `2^n`.
   by_contra hnone
-  push_neg at hnone
+  push Not at hnone
   have hgt : ∀ r : Fin 5, 2 ^ n < 5 * (S r).card := fun r =>
     hnone r (layer_mod_five_hits_every_q4 hn r)
   have hsum_gt : 5 * 2 ^ n < 5 * ∑ r : Fin 5, (S r).card := by

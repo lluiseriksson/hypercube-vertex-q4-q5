@@ -184,10 +184,10 @@ Crucially, because $Q_3 \to Q_4$ flag-algebra blocks are restricted to pairs of 
   resbox/.style={draw=blue!70!black, thick, rounded corners=3pt, minimum height=0.9cm, align=center, font=\footnotesize\bfseries, fill=blue!10, inner sep=6pt},
   arr/.style={-{Stealth[length=5pt]}, thick, black!75}
 ]
-  \node[box, text width=5.6cm] (top) {Any $Q_4$-free $Q_5$-subcube $H \in \{0,1\}^{32}$\\10 $Q_4$-facets in 5 opposite pairs};
-  \node[casebox, below left=0.85cm and -0.4cm of top, text width=5.7cm] (c1) {\textbf{Case 1:} $\exists$ opposite pair in $S_{\mathrm{enum}}$\\Exact $\Aut(Q_5)$ quotient: $97{,}181$ reps\\Exact integer $\Psi(H) \le 0.850432344$};
-  \node[casebox, below right=0.85cm and -0.4cm of top, text width=5.7cm] (c2) {\textbf{Case 2:} No opposite pair in $S_{\mathrm{enum}}$\\Pigeonhole: $m_f+m_e \le 5,\; k \ge 5$\\21 linear tails + $21{,}759$ envelopes $\le 0.850433036$};
-  \node[resbox, below=2.65cm of top, text width=11.0cm] (bot) {Universal Certified Bound $\forall H$: $\Psi(H) \le \lambda_0 = \frac{163{,}283{,}143}{192{,}000{,}000} < \frac{1701}{2000}$\\[2pt]
+  \node[box, text width=5.4cm] (top) {Any $Q_4$-free $Q_5$-subcube $H \in \{0,1\}^{32}$\\10 $Q_4$-facets in 5 opposite pairs};
+  \node[casebox, below left=0.85cm and -0.9cm of top, text width=5.2cm] (c1) {\textbf{Case 1:} $\exists$ opposite pair in $S_{\mathrm{enum}}$\\Exact $\Aut(Q_5)$ quotient: $97{,}181$ reps\\Exact integer $\Psi(H) \le 0.850432344$};
+  \node[casebox, below right=0.85cm and -0.9cm of top, text width=5.2cm] (c2) {\textbf{Case 2:} No opposite pair in $S_{\mathrm{enum}}$\\Pigeonhole: $m_f+m_e \le 5,\; k \ge 5$\\21 linear tails + $21{,}759$ envelopes $\le 0.850433036$};
+  \node[resbox, below=2.65cm of top, text width=10.6cm] (bot) {Universal Certified Bound $\forall H$: $\Psi(H) \le \lambda_0 = \frac{163{,}283{,}143}{192{,}000{,}000} < \frac{1701}{2000}$\\[2pt]
   $\Longrightarrow\quad \gamma_4 = \lim_{n\to\infty}\frac{\CAN(n-4,n,2)}{2^n} \ge \frac{28{,}716{,}857}{192{,}000{,}000} > \frac{299}{2000} > \frac{1}{7}$};
 
   \draw[arr] (top.south) -- ++(0,-0.32) -| (c1.north);
@@ -200,7 +200,7 @@ Crucially, because $Q_3 \to Q_4$ flag-algebra blocks are restricted to pairs of 
 \end{figure}
 
 \subsection{Bit-Level Specification of the Certificate and Exact Arithmetic}\label{sec:spec}
-To guarantee zero ambiguity between the manuscript, the certificate file \texttt{certs/cert\_q4\_vertex\_q5.json}, and independent verifiers, we specify every index, orientation, and denominator explicitly.
+To guarantee zero ambiguity between the manuscript, the certificate file \texttt{\seqsplit{certs/cert\_q4\_vertex\_q5.json}}, and independent verifiers, we specify every index, orientation, and denominator explicitly.
 
 \paragraph{Vertex Bit Encoding and Canonical Classes.}
 Vertices of $Q_d$ are indexed by $v \in \{0, 1, \dots, 2^d - 1\}$, where bit $i$ of $v$ ($0 \le i < d$) is coordinate $i$. A vertex subset $A \subseteq V(Q_d)$ is encoded as the $2^d$-bit integer $c = \sum_{v \in A} 2^v \in [0, 2^{2^d}-1]$. An automorphism $\sigma \in \Aut(Q_d)$ acts via $\sigma(v) = \mathrm{mask} \oplus \sum_{i=0}^{d-1} ((v \gg \pi(i)) \mathbin{\&} 1)\, 2^i$ for $\mathrm{mask} \in \{0,\dots,2^d-1\}$ and $\pi \in S_d$.
@@ -352,7 +352,7 @@ The Lean~4 library \texttt{HypercubeVertexQ4} (checked via \texttt{CheckAxioms.l
 
 \section{Discussion and Open Problems}
 
-Our bound $\gamma_4 \ge 0.14956696\ldots > 1/7$ narrows the feasible interval for $\gamma_4$ to $[0.14956696, 0.20000000]$ and proves that high-strength binary covering arrays $\CAN(n-4, n, 2)$ must asymptotically occupy nearly $15\%$ of $\{0,1\}^n$. Notably, the worst Case-2 tail occurs at $(m_f, m_e, k) = (5, 0, 5)$ with $M_{\mathrm{out}} = 0.69215$ still well below $4/5 = 0.80$, leaving clear room for further tightening. We highlight three concrete open problems:
+Our bound $\gamma_4 \ge 0.14956696\ldots > 1/7$ narrows the feasible range for $\gamma_4$ to $[0.149567, 0.200000]$ and proves that high-strength binary covering arrays $\CAN(n-4, n, 2)$ must asymptotically occupy nearly $15\%$ of $\{0,1\}^n$. Notably, the worst Case-2 tail occurs at $(m_f, m_e, k) = (5, 0, 5)$ with $M_{\mathrm{out}} = 0.69215$ still well below $4/5 = 0.80$, leaving clear room for further tightening. We highlight three concrete open problems:
 
 \begin{problem}[Closing the Gap for $\gamma_4$]
 Does $\gamma_4 = 1/5$, or does the Ellis--Ivan--Leader phenomenon ($\gamma_d < \frac{1}{d+1}$ for $d \ge 6$) already occur at $d = 4$? Expanding the active tier $(|S_{\mathrm{flag}}|, |S_{\mathrm{enum}}|)$ or moving to a three-tier $Q_6$ reduction could push the certified lower bound past $0.16$ or detect near-extremal $Q_4$-free colorings with density exceeding $4/5$.
