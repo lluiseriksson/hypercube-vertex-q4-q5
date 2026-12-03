@@ -1,0 +1,21 @@
+import HypercubeVertexQ4
+
+#print axioms HypercubeVertexQ4.gram_psd
+#print axioms HypercubeVertexQ4.gram_entry_le_diag_max
+#print axioms HypercubeVertexQ4.avg_le_of_pointwise
+#print axioms HypercubeVertexQ4.offdiag_one_step_lower
+#print axioms HypercubeVertexQ4.covering_array_equiv_subcube_transversal
+#print axioms HypercubeVertexQ4.layer_mod_five_hits_every_q4
+#print axioms HypercubeVertexQ4.exists_q4_transversal_at_most_one_fifth
+#print axioms HypercubeVertexQ4.pigeonhole_q5_opposite_facets
+#print axioms HypercubeVertexQ4.pairwise_envelope_reduction
+#print axioms HypercubeVertexQ4.all_21_case2_tails_le_lambda0
+#print axioms HypercubeVertexQ4.gamma4_lb_eq_one_sub_lambda0
+#print axioms HypercubeVertexQ4.pi_v_q4_lt_1701_2000
+#print axioms HypercubeVertexQ4.pi_v_q4_lt_six_sevenths
+#print axioms HypercubeVertexQ4.gamma4_gt_299_2000
+#print axioms HypercubeVertexQ4.gamma4_gt_one_seventh
+#print axioms HypercubeVertexQ4.gamma4_beats_colbourn_seven_64
+#print axioms HypercubeVertexQ4.finite_n_beats_colbourn_seven_64
+#print axioms HypercubeVertexQ4.finite_n_beats_one_eighth
+#print axioms HypercubeVertexQ4.finite_n_beats_one_seventh

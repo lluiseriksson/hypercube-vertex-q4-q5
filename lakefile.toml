@@ -1,0 +1,11 @@
+name = "HypercubeVertexQ4"
+version = "0.1.0"
+defaultTargets = ["HypercubeVertexQ4"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.31.0"
+
+[[lean_lib]]
+name = "HypercubeVertexQ4"
